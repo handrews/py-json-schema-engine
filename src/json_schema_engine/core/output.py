@@ -366,13 +366,14 @@ class OutputUnit(TypedDict):
     `list` flattens them.
     """
 
+    # Declared in the order a rendered unit's keys appear.
     valid: bool
-    evaluationPath: str
-    schemaLocation: str
     instanceLocation: str
+    schemaLocation: str
+    evaluationPath: str
     errors: NotRequired[dict[str, str]]
-    annotations: NotRequired[dict[str, JsonValue]]
     droppedErrors: NotRequired[dict[str, str]]
+    annotations: NotRequired[dict[str, JsonValue]]
     droppedAnnotations: NotRequired[dict[str, JsonValue]]
     details: NotRequired[list[OutputUnit]]
 
@@ -415,12 +416,15 @@ def render_hierarchical(
     `mark` is the unpruned structure.
     """
 
+    # The key order is part of the document: valid, the three locations
+    # (instance, schema, evaluation path), then what `to_unit` appends in
+    # order: errors, droppedErrors, annotations, droppedAnnotations, details.
     def unit_of(node: RenderNode) -> OutputUnit:
         return {
             "valid": node.valid,
-            "evaluationPath": node.evaluation_path,
-            "schemaLocation": node.schema_location,
             "instanceLocation": node.input_location,
+            "schemaLocation": node.schema_location,
+            "evaluationPath": node.evaluation_path,
         }
 
     def to_unit(node: RenderNode) -> OutputUnit | None:

@@ -58,6 +58,11 @@ the default departs from the proposal deliberately:
   for irrelevant errors, which the proposal, having no relevance, would
   report under `errors`.
 
+The fields of a unit always appear in this order: `valid`,
+`instanceLocation`, `schemaLocation`, `evaluationPath`, then `errors` and
+`annotations` (each followed by its `dropped…` counterpart at the verbose
+level), then `details`.
+
 ### Telling relevant results from irrelevant ones
 
 A node's own `valid` does not say whether it is relevant. Under the losing
@@ -177,22 +182,22 @@ result = engine.evaluate(
 assert result.valid is True
 assert result.output_document == {
     "valid": True,
-    "evaluationPath": "",
-    "schemaLocation": "https://example.com/config#",
     "instanceLocation": "",
+    "schemaLocation": "https://example.com/config#",
+    "evaluationPath": "",
     "annotations": {"title": "root"},
     "details": [
         {
             "valid": True,
-            "evaluationPath": "/properties/item",
-            "schemaLocation": "https://example.com/config#/properties/item",
             "instanceLocation": "/item",
+            "schemaLocation": "https://example.com/config#/properties/item",
+            "evaluationPath": "/properties/item",
             "details": [
                 {
                     "valid": True,
-                    "evaluationPath": "/properties/item/$ref",
-                    "schemaLocation": "https://example.com/config#/$defs/named",
                     "instanceLocation": "/item",
+                    "schemaLocation": "https://example.com/config#/$defs/named",
+                    "evaluationPath": "/properties/item/$ref",
                     "annotations": {"title": "a named thing"},
                 }
             ],

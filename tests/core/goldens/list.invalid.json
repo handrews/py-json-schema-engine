@@ -3,9 +3,9 @@
   "details": [
     {
       "valid": false,
-      "evaluationPath": "/properties/count",
-      "schemaLocation": "https://golden.example/schema#/properties/count",
       "instanceLocation": "/count",
+      "schemaLocation": "https://golden.example/schema#/properties/count",
+      "evaluationPath": "/properties/count",
       "errors": {
         "type": "expected integer, got \"nope\" (string)"
       }

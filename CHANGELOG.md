@@ -7,6 +7,18 @@ minor versions may change public API.
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking for consumers that depend on key order:** the units of the
+  `list` and `hierarchical` documents present their fields in a fixed
+  order: `valid`, `instanceLocation`, `schemaLocation`, `evaluationPath`,
+  `errors`, `droppedErrors`, `annotations`, `droppedAnnotations`,
+  `details`. The three locations used to come as `evaluationPath`,
+  `schemaLocation`, `instanceLocation`. Contents are unchanged, and so are
+  `basic`, `detailed`, `verbose` and the flat `errors` / `annotations`
+  records. The order is the same in the TypeScript engine, so the two
+  serialize these documents byte for byte alike.
+
 ## [0.0.6] - 2026-10-12
 
 ### Changed

@@ -11,6 +11,11 @@
 # relevant-level documents omit them and prune the units left empty (§13.4);
 # `verbose` shows them as `valid: true` nodes under the rejecting root, and
 # the verbose level of `list`/`hierarchical` marks them `droppedAnnotations`.
+#
+# The `list` and `hierarchical` documents also fix the order of a unit's keys
+# (valid, instanceLocation, schemaLocation, evaluationPath, errors,
+# droppedErrors, annotations, droppedAnnotations, details), so those goldens
+# are compared as text as well; a compiled evaluator must serialize the same.
 
 import json
 from pathlib import Path
@@ -18,6 +23,7 @@ from typing import Any, cast
 
 import pytest
 
+from json_schema_engine.compiler import compile_evaluator
 from json_schema_engine.core import (
     AnnotationUnit,
     Engine,
@@ -29,8 +35,17 @@ from json_schema_engine.core import (
 GOLDENS_DIR = Path(__file__).parent / "goldens"
 
 
+def golden_text(name: str) -> str:
+    return (GOLDENS_DIR / f"{name}.json").read_text()
+
+
 def golden(name: str) -> object:
-    return json.loads((GOLDENS_DIR / f"{name}.json").read_text())
+    return json.loads(golden_text(name))
+
+
+def as_text(document: object) -> str:
+    """The golden files' own serialization, so text equality pins key order."""
+    return json.dumps(document, indent=2, ensure_ascii=False) + "\n"
 
 
 def as_json(value: object) -> object:
@@ -121,6 +136,13 @@ def test_golden(
     result = engine.evaluate(uri, instance, **options)
     assert result.valid is valid
     assert as_json(result.output_document) == golden(f"{name}.{which}")
+    if options["output"] in ("list", "hierarchical"):
+        text = golden_text(f"{name}.{which}")
+        assert as_text(result.output_document) == text
+        compiled = compile_evaluator(engine, uri, annotations=True).evaluate(
+            instance, output=options["output"], verbose=options.get("verbose")
+        )
+        assert as_text(compiled.output_document) == text
     # The flat surface is the same on every format.
     verbose_level = name == "verbose" or options.get("verbose") is True
     assert result.errors == (None if valid else [COUNT_ERROR])
