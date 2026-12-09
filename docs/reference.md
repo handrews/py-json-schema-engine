@@ -190,10 +190,10 @@ machines-oriented output proposal): `valid: bool`, `details: list[OutputUnit]`,
 one unit per schema application in pre-order.
 
 `OutputUnit`: a `TypedDict` for one schema application in the
-`list`/`hierarchical` documents: `valid: bool`, `evaluationPath: str`,
-`schemaLocation: str`, `instanceLocation: str`, `errors: NotRequired[dict[str,
-str]]`, `annotations: NotRequired[dict[str, JsonValue]]`, `droppedErrors:
-NotRequired[dict[str, str]]`, `droppedAnnotations: NotRequired[dict[str,
+`list`/`hierarchical` documents: `valid: bool`, `instanceLocation: str`,
+`schemaLocation: str`, `evaluationPath: str`, `errors: NotRequired[dict[str,
+str]]`, `droppedErrors: NotRequired[dict[str, str]]`, `annotations:
+NotRequired[dict[str, JsonValue]]`, `droppedAnnotations: NotRequired[dict[str,
 JsonValue]]`, `details: NotRequired[list[OutputUnit]]` (nested
 sub-applications, `hierarchical` only). At the verbose level `droppedErrors`/
 `droppedAnnotations` mark irrelevant records; `droppedAnnotations` can appear
