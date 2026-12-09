@@ -7,6 +7,8 @@ minor versions may change public API.
 
 ## [Unreleased]
 
+## [0.0.7] - 2026-12-09
+
 ### Changed
 
 - **Breaking for consumers that depend on key order:** the units of the
